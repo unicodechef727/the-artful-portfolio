@@ -84,6 +84,7 @@ function Index() {
             <a href="#work" className="hover:text-foreground">Work</a>
             <a href="#skills" className="hover:text-foreground">Skills</a>
             <a href="#contact" className="hover:text-foreground">Contact</a>
+            <a href="/ben-cheng-resume.pdf" download="Ben-Cheng-Resume.pdf" className="text-signal hover:underline">Résumé ↓</a>
           </div>
         </nav>
       </header>
@@ -107,6 +108,9 @@ function Index() {
             </a>
             <a href="#work" className="rounded-sm border border-border px-6 py-3 font-medium hover:bg-secondary">
               See experience
+            </a>
+            <a href="/ben-cheng-resume.pdf" download="Ben-Cheng-Resume.pdf" className="rounded-sm border border-signal px-6 py-3 font-medium text-signal hover:bg-secondary">
+              Download résumé (PDF) ↓
             </a>
           </div>
           <dl className="mt-20 grid grid-cols-1 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3">
