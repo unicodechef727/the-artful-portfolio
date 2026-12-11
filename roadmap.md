@@ -8,3 +8,5 @@
 - [x] Add sliding experience entries with arrows, automatic rotation, pause controls and reduced-motion support.
 - [x] Verify navigation, automatic rotation, pause and layout on desktop and phone widths in both themes.
 - [x] Keep the original full experience list alongside the carousel so both are visible; renumber sections.
+- [x] Improve mobile touch navigation and add large, tappable slide indicators.
+- [x] Verify touch swipes, indicator selection, vertical scrolling, reduced motion, and mobile layout in both themes.
