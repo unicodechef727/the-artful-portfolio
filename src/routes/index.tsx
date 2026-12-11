@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ExperienceCarousel } from "@/components/experience-carousel";
 
 const TITLE = "Ben Cheng — Senior AI & Full-Stack Software Engineer";
 const DESC =
@@ -59,17 +60,6 @@ const experience = [
   },
 ];
 
-const projects = [
-  {
-    name: "CareSoul",
-    role: "Creator & lead engineer",
-    period: "2025 — present",
-    url: "",
-    text: "An AI companion for family carers: a retrieval-assisted assistant over care plans, medication schedules and daily notes, with mood check-ins and gentle reminders so nothing slips through the cracks. Built end to end — data pipeline, model orchestration, and the web app carers use every day.",
-    tech: ["Next.js", "TypeScript", "FastAPI", "LangChain", "PostgreSQL", "pgvector", "Redis", "Docker"],
-  },
-];
-
 const skills: [string, string][] = [
   ["AI & Machine Learning", "LLMs, Generative AI, NLP, RAG, Fine-tuning, PyTorch, TensorFlow, LangChain, Hugging Face"],
   ["Web Scraping & Data", "Scrapy, Beautiful Soup, Selenium, Playwright, Puppeteer, ETL pipelines"],
@@ -93,8 +83,7 @@ function Index() {
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 font-mono text-xs uppercase tracking-widest sm:px-6">
           <a href="#top" className="text-foreground">BC<span className="text-signal">.</span></a>
           <div className="flex items-center gap-3 text-muted-foreground sm:gap-6">
-            <a href="#work" className="hidden hover:text-foreground sm:inline">Work</a>
-            <a href="#projects" className="hover:text-foreground">Projects</a>
+            <a href="#work" className="hover:text-foreground">Work</a>
             <a href="#skills" className="hover:text-foreground">Skills</a>
             <a href="#contact" className="hover:text-foreground">Contact</a>
             <a href="/ben-cheng-resume.pdf" download="Ben-Cheng-Resume.pdf" className="hidden text-signal hover:underline sm:inline">Résumé ↓</a>
@@ -137,57 +126,13 @@ function Index() {
           </dl>
         </section>
 
-        <section id="work" className="border-t border-border py-24">
+        <section id="work" className="scroll-mt-24 border-t border-border py-24">
           <SectionLabel n="01" title="Experience" />
-          <ol className="mt-12">
-            {experience.map((e) => (
-              <li key={e.company} className="grid gap-4 border-t border-border py-10 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12">
-                <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  <p className="text-foreground">{e.period}</p>
-                  <p className="mt-1">{e.type}</p>
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-display text-3xl md:text-4xl">{e.role}</h3>
-                  <p className="mt-1 text-signal">
-                    {e.url ? <a href={e.url} target="_blank" rel="noreferrer" className="hover:underline">{e.company} ↗</a> : e.company}
-                  </p>
-                  <p className="mt-4 max-w-3xl text-muted-foreground">{e.text}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {e.tech.map((t) => (
-                      <li key={t} className="rounded-sm border border-border px-2 py-1 font-mono text-xs text-muted-foreground">{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="projects" className="border-t border-border py-24">
-          <SectionLabel n="02" title="Projects" />
-          <ol className="mt-12">
-            {projects.map((p) => (
-              <li key={p.name} className="grid gap-4 border-t border-border py-10 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12">
-                <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  <p className="text-foreground">{p.period}</p>
-                  <p className="mt-1">{p.role}</p>
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-display text-3xl md:text-4xl">{p.name}</h3>
-                  <p className="mt-4 max-w-3xl text-muted-foreground">{p.text}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {p.tech.map((t) => (
-                      <li key={t} className="rounded-sm border border-border px-2 py-1 font-mono text-xs text-muted-foreground">{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ExperienceCarousel entries={experience} />
         </section>
 
         <section id="skills" className="border-t border-border py-24">
-          <SectionLabel n="03" title="Toolkit" />
+          <SectionLabel n="02" title="Toolkit" />
           <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2">
             {skills.map(([k, v]) => (
               <div key={k} className="bg-background p-8 transition-colors hover:bg-card">
@@ -203,7 +148,7 @@ function Index() {
         </section>
 
         <section id="contact" className="border-t border-border py-32 text-center">
-          <SectionLabel n="04" title="Contact" center />
+          <SectionLabel n="03" title="Contact" center />
           <h2 className="mx-auto mt-8 max-w-4xl font-display text-5xl md:text-7xl">
             Have an AI or web product in mind? <em className="text-signal">Let's talk.</em>
           </h2>

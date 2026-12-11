@@ -3,6 +3,7 @@
 - [x] Verify theme switching and remembered preference with automated tests and desktop/mobile browser checks.
 - [ ] Create a branch and merge to main — blocked: branch creation/switching and merging require the user's Lovable Git controls and GitHub.
 
-# CareSoul project entry
-- [x] Add a Projects section with a CareSoul entry and nav link.
-- [ ] Replace the drafted CareSoul description with the real one — blocked: waiting on the user's answers about what CareSoul does and what they built.
+# Experience carousel
+- [x] Remove the mistaken CareSoul project and restore section numbering.
+- [x] Add sliding experience entries with arrows, automatic rotation, pause controls and reduced-motion support.
+- [x] Verify navigation, automatic rotation, pause and layout on desktop and phone widths in both themes.

@@ -31,3 +31,4 @@ use the editor.
 
 - Keep theme preferences in the dedicated theme toggle, reading browser storage only after hydration; this preserves SSR safety and allows switching without storage access.
 - Define both portfolio palettes through global semantic tokens and apply dark mode on the document root; this keeps every section and shared control consistent.
+- Keep experience slides in a dedicated component using the shared Embla carousel; this provides consistent swipe navigation and isolates motion controls from portfolio content.
