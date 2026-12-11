@@ -128,11 +128,37 @@ function Index() {
 
         <section id="work" className="scroll-mt-24 border-t border-border py-24">
           <SectionLabel n="01" title="Experience" />
+          <ol className="mt-12">
+            {experience.map((e) => (
+              <li key={e.company} className="grid gap-4 border-t border-border py-10 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12">
+                <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                  <p className="text-foreground">{e.period}</p>
+                  <p className="mt-1">{e.type}</p>
+                </div>
+                <div className="min-w-0">
+                  <h3 className="font-display text-3xl md:text-4xl">{e.role}</h3>
+                  <p className="mt-1 text-signal">
+                    {e.url ? <a href={e.url} target="_blank" rel="noreferrer" className="hover:underline">{e.company} ↗</a> : e.company}
+                  </p>
+                  <p className="mt-4 max-w-3xl text-muted-foreground">{e.text}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {e.tech.map((t) => (
+                      <li key={t} className="rounded-sm border border-border px-2 py-1 font-mono text-xs text-muted-foreground">{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="experience-reel" className="scroll-mt-24 border-t border-border py-24">
+          <SectionLabel n="02" title="Experience in motion" />
           <ExperienceCarousel entries={experience} />
         </section>
 
         <section id="skills" className="border-t border-border py-24">
-          <SectionLabel n="02" title="Toolkit" />
+          <SectionLabel n="03" title="Toolkit" />
           <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2">
             {skills.map(([k, v]) => (
               <div key={k} className="bg-background p-8 transition-colors hover:bg-card">
@@ -148,7 +174,7 @@ function Index() {
         </section>
 
         <section id="contact" className="border-t border-border py-32 text-center">
-          <SectionLabel n="03" title="Contact" center />
+          <SectionLabel n="04" title="Contact" center />
           <h2 className="mx-auto mt-8 max-w-4xl font-display text-5xl md:text-7xl">
             Have an AI or web product in mind? <em className="text-signal">Let's talk.</em>
           </h2>

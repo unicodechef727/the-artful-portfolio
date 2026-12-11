@@ -7,3 +7,4 @@
 - [x] Remove the mistaken CareSoul project and restore section numbering.
 - [x] Add sliding experience entries with arrows, automatic rotation, pause controls and reduced-motion support.
 - [x] Verify navigation, automatic rotation, pause and layout on desktop and phone widths in both themes.
+- [x] Keep the original full experience list alongside the carousel so both are visible; renumber sections.
