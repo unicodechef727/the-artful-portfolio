@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep theme preferences in the dedicated theme toggle, reading browser storage only after hydration; this preserves SSR safety and allows switching without storage access.
+- Define both portfolio palettes through global semantic tokens and apply dark mode on the document root; this keeps every section and shared control consistent.

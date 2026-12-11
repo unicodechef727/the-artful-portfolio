@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const TITLE = "Ben Cheng — Senior AI & Full-Stack Software Engineer";
 const DESC =
@@ -78,13 +79,14 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur-md">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 font-mono text-xs uppercase tracking-widest">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 font-mono text-xs uppercase tracking-widest sm:px-6">
           <a href="#top" className="text-foreground">BC<span className="text-signal">.</span></a>
-          <div className="flex gap-6 text-muted-foreground">
+          <div className="flex items-center gap-3 text-muted-foreground sm:gap-6">
             <a href="#work" className="hover:text-foreground">Work</a>
             <a href="#skills" className="hover:text-foreground">Skills</a>
             <a href="#contact" className="hover:text-foreground">Contact</a>
             <a href="/ben-cheng-resume.pdf" download="Ben-Cheng-Resume.pdf" className="text-signal hover:underline">Résumé ↓</a>
+            <ThemeToggle />
           </div>
         </nav>
       </header>
