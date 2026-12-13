@@ -10,3 +10,7 @@
 - [x] Keep the original full experience list alongside the carousel so both are visible; renumber sections.
 - [x] Improve mobile touch navigation and add large, tappable slide indicators.
 - [x] Verify touch swipes, indicator selection, vertical scrolling, reduced motion, and mobile layout in both themes.
+
+# Software development image slideshow
+- [x] Add five software-development photos below the introduction, preserving both Experience sections.
+- [x] Verify image loading, navigation, and desktop/mobile layout in both themes.

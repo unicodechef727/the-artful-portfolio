@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ExperienceCarousel } from "@/components/experience-carousel";
+import { DevelopmentGallery } from "@/components/development-gallery";
 
 const TITLE = "Ben Cheng — Senior AI & Full-Stack Software Engineer";
 const DESC =
@@ -124,6 +125,7 @@ function Index() {
               </div>
             ))}
           </dl>
+          <DevelopmentGallery />
         </section>
 
         <section id="work" className="scroll-mt-24 border-t border-border py-24">
