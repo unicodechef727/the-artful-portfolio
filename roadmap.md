@@ -21,3 +21,6 @@
 # Software development image slideshow
 - [x] Add five software-development photos below the introduction, preserving both Experience sections.
 - [x] Verify image loading, navigation, and desktop/mobile layout in both themes.
+# Searchable skills board
+- [x] Add a searchable skills panel with category filters and white squircle tiles, keeping the Toolkit list.
+- [x] Verify filtering, search, empty state, and desktop/mobile layout in both themes.

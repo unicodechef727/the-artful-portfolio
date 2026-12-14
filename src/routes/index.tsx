@@ -3,6 +3,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { ExperienceCarousel } from "@/components/experience-carousel";
 import { DevelopmentGallery } from "@/components/development-gallery";
 import { SkyClouds } from "@/components/sky-clouds";
+import { SkillBoard } from "@/components/skill-board";
 
 const TITLE = "Ben Cheng — Senior AI & Full-Stack Software Engineer";
 const DESC =
@@ -161,8 +162,13 @@ function Index() {
           <ExperienceCarousel entries={experience} />
         </section>
 
-        <section id="skills" className="border-t border-border py-24">
-          <SectionLabel n="03" title="Toolkit" />
+        <section id="skills" className="scroll-mt-24 border-t border-border py-24">
+          <SectionLabel n="03" title="Skills" />
+          <SkillBoard />
+        </section>
+
+        <section id="toolkit" className="scroll-mt-24 border-t border-border py-24">
+          <SectionLabel n="04" title="Toolkit" />
           <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2">
             {skills.map(([k, v]) => (
               <div key={k} className="bg-background p-8 transition-colors hover:bg-card">
@@ -178,7 +184,7 @@ function Index() {
         </section>
 
         <section id="contact" className="border-t border-border py-32 text-center">
-          <SectionLabel n="04" title="Contact" center />
+          <SectionLabel n="05" title="Contact" center />
           <h2 className="mx-auto mt-8 max-w-4xl font-display text-5xl md:text-7xl">
             Have an AI or web product in mind? <em className="text-signal">Let's talk.</em>
           </h2>

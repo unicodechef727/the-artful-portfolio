@@ -35,3 +35,4 @@ use the editor.
 - Keep horizontal carousel gestures compatible with vertical page scrolling, and pause rotation after manual navigation; this lets touch users read their chosen slide without interruption.
 - Keep the introductory photo slideshow in its own component with CDN asset pointers and the shared Embla carousel; this isolates media controls and avoids committing photo binaries.
 - Keep clouds shared across all themes in a lightweight CSS depth-layer component with palette-specific tokens, opposite drift directions, pause and reduced-motion support; this preserves readable content without a WebGL dependency.
+- Keep the searchable skills board in its own component driven by one skill list with category filters; this keeps filtering logic isolated from portfolio content.
