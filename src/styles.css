@@ -78,6 +78,8 @@
 
 :root {
   color-scheme: light;
+  --sky-cloud: oklch(0.9 0.025 250);
+  --sky-cloud-shade: oklch(0.67 0.035 250);
   --radius: 0.25rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.2 0.01 250);
@@ -116,6 +118,8 @@
 
 .dark {
   color-scheme: dark;
+  --sky-cloud: oklch(0.5 0.025 250);
+  --sky-cloud-shade: oklch(0.28 0.025 250);
   --radius: 0.25rem;
   --background: oklch(0.16 0.01 250);
   --foreground: oklch(0.95 0.01 90);
@@ -188,18 +192,16 @@
   font-family: var(--font-display);
 }
 
-.sky .min-h-screen.bg-background {
+.min-h-screen.bg-background {
   position: relative;
   isolation: isolate;
+}
+
+.sky .min-h-screen.bg-background {
   background: transparent;
 }
 
-.sky-cloud-scene,
-.sky-cloud-control {
-  display: none;
-}
-
-.sky .sky-cloud-scene {
+.sky-cloud-scene {
   display: block;
   position: fixed;
   inset: 0;
@@ -247,7 +249,7 @@
   animation-direction: reverse;
 }
 
-.sky .sky-cloud-scene[data-playing="true"] .sky-cloud-track {
+.sky-cloud-scene[data-playing="true"] .sky-cloud-track {
   animation-play-state: running;
 }
 
@@ -284,7 +286,7 @@
 .sky-cloud:nth-child(3) { transform: translateY(12px) scale(1.1); }
 .sky-cloud:nth-child(4) { transform: translateY(-14px) scale(0.85); }
 
-.sky .sky-cloud-control {
+.sky-cloud-control {
   display: inline-flex;
   position: fixed;
   right: 16px;
@@ -300,7 +302,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sky-cloud-track { animation: none; will-change: auto; }
-  .sky .sky-cloud-control { display: none; }
+  .sky-cloud-control { display: none; }
 }
 
 @layer base {
