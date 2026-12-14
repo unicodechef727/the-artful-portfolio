@@ -34,3 +34,4 @@ use the editor.
 - Keep experience slides in a dedicated component using the shared Embla carousel; this provides consistent swipe navigation and isolates motion controls from portfolio content.
 - Keep horizontal carousel gestures compatible with vertical page scrolling, and pause rotation after manual navigation; this lets touch users read their chosen slide without interruption.
 - Keep the introductory photo slideshow in its own component with CDN asset pointers and the shared Embla carousel; this isolates media controls and avoids committing photo binaries.
+- Keep sky clouds in a dedicated lightweight CSS depth-layer component with opposite drift directions, a pause control, and reduced-motion support; this preserves readable content without a WebGL dependency.

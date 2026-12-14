@@ -1,4 +1,6 @@
 # Theme switching
+- [x] Replace static sky clouds with shaded depth layers drifting left and right, with pause and reduced-motion support.
+- [x] Verify cloud movement, pause, reduced motion and mobile layout in the running portfolio.
 - [x] Add a reference-inspired blue/purple sky theme as a third option, preserving light and dark.
 - [x] Verify three-theme cycling, saved sky preference, and desktop/mobile appearance.
 - [x] Add a light/dark button and a white theme, preserving the existing dark look.

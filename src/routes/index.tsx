@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ExperienceCarousel } from "@/components/experience-carousel";
 import { DevelopmentGallery } from "@/components/development-gallery";
+import { SkyClouds } from "@/components/sky-clouds";
 
 const TITLE = "Ben Cheng — Senior AI & Full-Stack Software Engineer";
 const DESC =
@@ -80,6 +81,7 @@ const stats = [
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <SkyClouds />
       <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur-md">
         <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 font-mono text-xs uppercase tracking-widest sm:px-6">
           <a href="#top" className="text-foreground">BC<span className="text-signal">.</span></a>
