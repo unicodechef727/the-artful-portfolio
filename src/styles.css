@@ -152,6 +152,63 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
+.sky {
+  color-scheme: dark;
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --background: oklch(0.46 0.12 265 / 70%);
+  --foreground: oklch(0.99 0.003 270);
+  --card: oklch(0.43 0.12 270 / 65%);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.38 0.12 275);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.97 0.015 270);
+  --primary-foreground: oklch(0.32 0.11 275);
+  --secondary: oklch(0.38 0.1 275 / 65%);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.95 0.01 270);
+  --accent: oklch(0.39 0.13 275);
+  --accent-foreground: var(--foreground);
+  --signal: oklch(0.96 0.06 95);
+  --border: oklch(0.97 0.01 270 / 30%);
+  --input: oklch(0.97 0.01 270 / 45%);
+  --ring: var(--signal);
+  --sky-blue: oklch(0.53 0.13 252);
+  --sky-purple: oklch(0.51 0.12 295);
+  --sky-cloud: oklch(0.94 0.025 250);
+  --sky-gradient: linear-gradient(110deg, var(--sky-purple), var(--sky-blue) 52%, var(--sky-purple));
+}
+
+.sky body {
+  background: var(--sky-gradient) fixed;
+}
+
+.sky .font-display {
+  font-family: var(--font-display);
+}
+
+.sky .min-h-screen.bg-background {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+/* A static cloud bank adds the reference's atmosphere without moving behind text. */
+.sky .min-h-screen.bg-background::before {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  height: 180px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.22;
+  background:
+    radial-gradient(ellipse 90px 45px at 45px 130px, var(--sky-cloud) 98%, transparent),
+    radial-gradient(ellipse 65px 60px at 105px 110px, var(--sky-cloud) 98%, transparent),
+    radial-gradient(ellipse 100px 40px at 170px 145px, var(--sky-cloud) 98%, transparent);
+  background-size: 340px 180px;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
