@@ -214,19 +214,19 @@
 .sky-cloud-layer {
   position: absolute;
   width: 100%;
-  bottom: -20px;
+  bottom: 20px;
   height: 180px;
 }
 
 .sky-cloud-far {
-  bottom: 90px;
+  bottom: 130px;
   opacity: 0.12;
   filter: blur(3px);
   transform: translateZ(-200px) scale(1.2);
 }
 
 .sky-cloud-middle {
-  bottom: 30px;
+  bottom: 70px;
   opacity: 0.2;
   filter: blur(1px);
   transform: translateZ(-80px) scale(1.08);
