@@ -1,4 +1,5 @@
 # Theme switching
+- [x] Remove the white theme so the button cycles only between Dark and Sky.
 - [x] Extend moving depth-layer clouds to light and dark modes with matching cloud palettes.
 - [x] Verify movement, pause, reduced motion and readability across all three themes on desktop and phone.
 - [x] Replace static sky clouds with shaded depth layers drifting left and right, with pause and reduced-motion support.

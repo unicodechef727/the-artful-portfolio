@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { Cloud, Moon, Sun } from "lucide-react";
+import { Cloud, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
-type Theme = "light" | "dark" | "sky";
+type Theme = "dark" | "sky";
 
 function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle("dark", theme === "dark");
@@ -20,13 +20,14 @@ export function ThemeToggle() {
     } catch {
       // Theme switching still works when browser storage is unavailable.
     }
-    const initial = saved === "light" || saved === "sky" ? saved : "dark";
+    // A saved "light" preference from the removed white theme falls back to dark.
+    const initial = saved === "sky" ? "sky" : "dark";
     setTheme(initial);
     applyTheme(initial);
   }, []);
 
   function toggleTheme() {
-    const next = theme === "dark" ? "light" : theme === "light" ? "sky" : "dark";
+    const next: Theme = theme === "dark" ? "sky" : "dark";
     setTheme(next);
     applyTheme(next);
     try {
@@ -36,17 +37,17 @@ export function ThemeToggle() {
     }
   }
 
-  const label = theme === "dark" ? "Switch to light mode" : theme === "light" ? "Switch to sky mode" : "Switch to dark mode";
+  const label = theme === "dark" ? "Switch to sky mode" : "Switch to dark mode";
 
   return (
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={label}>
-            {theme === "dark" ? <Sun aria-hidden="true" /> : theme === "light" ? <Cloud aria-hidden="true" /> : <Moon aria-hidden="true" />}
+            {theme === "dark" ? <Cloud aria-hidden="true" /> : <Moon aria-hidden="true" />}
           </Button>
         </TooltipTrigger>
-        <TooltipContent>{label} · Light / Sky / Dark</TooltipContent>
+        <TooltipContent>{label} · Dark / Sky</TooltipContent>
       </Tooltip>
     </TooltipProvider>
   );

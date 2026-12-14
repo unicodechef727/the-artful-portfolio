@@ -9,11 +9,10 @@ describe("Portfolio theme", () => {
   });
   afterEach(cleanup);
 
-  it("cycles through dark, light, sky and back without combining themes", () => {
+  it("cycles between dark and sky without combining themes", () => {
     render(<ThemeToggle />);
     expect(document.documentElement.classList.contains("dark")).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: "Switch to light mode" }));
-    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(document.documentElement.classList.contains("sky")).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Switch to sky mode" }));
     expect(document.documentElement.classList.contains("sky")).toBe(true);
     expect(document.documentElement.classList.contains("dark")).toBe(false);
@@ -22,19 +21,8 @@ describe("Portfolio theme", () => {
     expect(document.documentElement.classList.contains("sky")).toBe(false);
   });
 
-  it("remembers the selected light theme on a later visit", () => {
-    render(<ThemeToggle />);
-    fireEvent.click(screen.getByRole("button", { name: "Switch to light mode" }));
-    expect(localStorage.getItem("portfolio-theme")).toBe("light");
-    cleanup();
-    document.documentElement.classList.add("dark");
-    render(<ThemeToggle />);
-    expect(document.documentElement.classList.contains("dark")).toBe(false);
-  });
-
   it("remembers the selected sky theme on a later visit", () => {
     render(<ThemeToggle />);
-    fireEvent.click(screen.getByRole("button", { name: "Switch to light mode" }));
     fireEvent.click(screen.getByRole("button", { name: "Switch to sky mode" }));
     expect(localStorage.getItem("portfolio-theme")).toBe("sky");
     cleanup();
@@ -43,5 +31,15 @@ describe("Portfolio theme", () => {
     render(<ThemeToggle />);
     expect(document.documentElement.classList.contains("sky")).toBe(true);
     expect(document.documentElement.classList.contains("dark")).toBe(false);
+  });
+
+  it("falls back to dark when the removed white theme was saved", () => {
+    localStorage.setItem("portfolio-theme", "light");
+    document.documentElement.classList.remove("dark");
+    render(<ThemeToggle />);
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.classList.contains("sky")).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Switch to sky mode" }));
+    expect(localStorage.getItem("portfolio-theme")).toBe("sky");
   });
 });

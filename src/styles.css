@@ -21,11 +21,11 @@
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
  *
- * The :root and .dark blocks define the actual color values using oklch.
+ * The :root block holds the dark palette and .sky holds the sky palette.
  * All colors MUST use oklch format.
  *
  * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 1. Add the variable to :root and to .sky
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
@@ -77,46 +77,6 @@
 }
 
 :root {
-  color-scheme: light;
-  --sky-cloud: oklch(0.9 0.025 250);
-  --sky-cloud-shade: oklch(0.67 0.035 250);
-  --radius: 0.25rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.2 0.01 250);
-  --card: oklch(0.98 0.003 250);
-  --card-foreground: oklch(0.2 0.01 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.01 250);
-  --primary: oklch(0.48 0.13 125);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0.005 250);
-  --secondary-foreground: oklch(0.2 0.01 250);
-  --muted: oklch(0.96 0.005 250);
-  --muted-foreground: oklch(0.46 0.015 250);
-  --accent: oklch(0.94 0.01 125);
-  --accent-foreground: oklch(0.2 0.01 250);
-  --signal: oklch(0.48 0.13 125);
-  --destructive: oklch(0.65 0.2 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.2 0.01 250 / 15%);
-  --input: oklch(0.2 0.01 250 / 20%);
-  --ring: oklch(0.48 0.13 125);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
   color-scheme: dark;
   --sky-cloud: oklch(0.5 0.025 250);
   --sky-cloud-shade: oklch(0.28 0.025 250);
