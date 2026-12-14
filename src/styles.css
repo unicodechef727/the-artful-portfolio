@@ -194,6 +194,10 @@
 
 .sky-cloud-near { opacity: 0.27; }
 
+.sky .sky-cloud-far { bottom: 200px; }
+.sky .sky-cloud-middle { bottom: 140px; }
+.sky .sky-cloud-near { bottom: 90px; }
+
 .sky-cloud-track {
   display: flex;
   width: max(2400px, 200vw);
