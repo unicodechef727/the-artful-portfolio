@@ -2,18 +2,18 @@ import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
-import coding from "@/assets/development-coding.jpg.asset.json";
-import workspace from "@/assets/development-workspace.jpg.asset.json";
-import collaboration from "@/assets/development-collaboration.jpg.asset.json";
-import engineering from "@/assets/development-engineering.jpg.asset.json";
-import infrastructure from "@/assets/development-infrastructure.jpg.asset.json";
+import training from "@/assets/ai-training.jpg.asset.json";
+import design from "@/assets/ai-design.jpg.asset.json";
+import coding from "@/assets/ai-code.jpg.asset.json";
+import data from "@/assets/ai-data.jpg.asset.json";
+import infrastructure from "@/assets/ai-gpu.jpg.asset.json";
 
 const images = [
-  { asset: coding, title: "Writing the code", alt: "Close-up of source code in a software editor" },
-  { asset: workspace, title: "The developer’s workspace", alt: "Laptop displaying code at a bright development workspace" },
-  { asset: collaboration, title: "Building together", alt: "Software developers collaborating around a table with laptops" },
-  { asset: engineering, title: "Under the surface", alt: "Detailed circuit board with processors and electronic components" },
-  { asset: infrastructure, title: "Built to scale", alt: "Server racks with network cables in a data center" },
+  { asset: training, title: "Training intelligent models", alt: "AI engineer reviewing neural network training curves on two monitors" },
+  { asset: design, title: "Designing neural networks", alt: "AI engineers collaborating on neural network architecture at a whiteboard" },
+  { asset: coding, title: "Developing with machine learning", alt: "Laptop displaying machine learning code and model evaluation charts" },
+  { asset: data, title: "Preparing the training data", alt: "Data scientist annotating images with bounding boxes for computer vision training" },
+  { asset: infrastructure, title: "Powering AI at scale", alt: "GPU server racks with blue indicator lights for AI model training" },
 ];
 
 export function DevelopmentGallery() {
@@ -58,7 +58,7 @@ export function DevelopmentGallery() {
   return (
     <Carousel
       id="development-gallery"
-      aria-label="Software development photographs"
+      aria-label="AI development and training photographs"
       className="mt-16 min-w-0"
       opts={{ loop: true, dragThreshold: 5, duration: reducedMotion ? 0 : 35 }}
       setApi={setApi}
