@@ -1,67 +1,117 @@
 import { useMemo, useState } from "react";
+import {
+  siAngular,
+  siCss,
+  siDjango,
+  siDocker,
+  siDotnet,
+  siFastapi,
+  siFlask,
+  siGooglecloud,
+  siGraphql,
+  siHtml5,
+  siHuggingface,
+  siJavascript,
+  siKubernetes,
+  siLangchain,
+  siLinux,
+  siMongodb,
+  siMysql,
+  siNestjs,
+  siNextdotjs,
+  siNodedotjs,
+  siNuxt,
+  siPandas,
+  siPinia,
+  siPostgresql,
+  siPython,
+  siPytorch,
+  siReact,
+  siRedis,
+  siRedux,
+  siSass,
+  siScikitlearn,
+  siScrapy,
+  siSelenium,
+  siSolidity,
+  siTailwindcss,
+  siTensorflow,
+  siTypescript,
+  siVuedotjs,
+  siWeb3dotjs,
+} from "simple-icons";
 
 type Category = "Front-End" | "Back-End" | "AI & Data" | "Misc.";
 
 const CATEGORIES: Category[] = ["Front-End", "Back-End", "AI & Data", "Misc."];
 
-const SKILLS: { name: string; short: string; category: Category }[] = [
+type Icon = typeof siHtml5;
+
+type Skill = {
+  name: string;
+  short: string;
+  category: Category;
+  icon?: Icon;
+};
+
+const SKILLS: Skill[] = [
   // Front-End
-  { name: "HTML5", short: "HTML", category: "Front-End" },
-  { name: "CSS3", short: "CSS", category: "Front-End" },
-  { name: "Sass", short: "Sass", category: "Front-End" },
-  { name: "JavaScript", short: "JS", category: "Front-End" },
-  { name: "TypeScript", short: "TS", category: "Front-End" },
-  { name: "React", short: "React", category: "Front-End" },
-  { name: "Next.js", short: "Next.js", category: "Front-End" },
-  { name: "Vue.js", short: "Vue", category: "Front-End" },
-  { name: "Nuxt", short: "Nuxt", category: "Front-End" },
-  { name: "Angular", short: "Angular", category: "Front-End" },
-  { name: "Redux", short: "Redux", category: "Front-End" },
-  { name: "Pinia", short: "Pinia", category: "Front-End" },
-  { name: "Tailwind CSS", short: "Tailwind", category: "Front-End" },
+  { name: "HTML5", short: "HTML", category: "Front-End", icon: siHtml5 },
+  { name: "CSS3", short: "CSS", category: "Front-End", icon: siCss },
+  { name: "Sass", short: "Sass", category: "Front-End", icon: siSass },
+  { name: "JavaScript", short: "JS", category: "Front-End", icon: siJavascript },
+  { name: "TypeScript", short: "TS", category: "Front-End", icon: siTypescript },
+  { name: "React", short: "React", category: "Front-End", icon: siReact },
+  { name: "Next.js", short: "Next.js", category: "Front-End", icon: siNextdotjs },
+  { name: "Vue.js", short: "Vue", category: "Front-End", icon: siVuedotjs },
+  { name: "Nuxt", short: "Nuxt", category: "Front-End", icon: siNuxt },
+  { name: "Angular", short: "Angular", category: "Front-End", icon: siAngular },
+  { name: "Redux", short: "Redux", category: "Front-End", icon: siRedux },
+  { name: "Pinia", short: "Pinia", category: "Front-End", icon: siPinia },
+  { name: "Tailwind CSS", short: "Tailwind", category: "Front-End", icon: siTailwindcss },
   // Back-End
-  { name: "Python", short: "Python", category: "Back-End" },
-  { name: "Node.js", short: "Node", category: "Back-End" },
-  { name: "NestJS", short: "NestJS", category: "Back-End" },
-  { name: "Django", short: "Django", category: "Back-End" },
-  { name: "FastAPI", short: "FastAPI", category: "Back-End" },
-  { name: "Flask", short: "Flask", category: "Back-End" },
-  { name: "ASP.NET Core", short: "ASP.NET", category: "Back-End" },
+  { name: "Python", short: "Python", category: "Back-End", icon: siPython },
+  { name: "Node.js", short: "Node", category: "Back-End", icon: siNodedotjs },
+  { name: "NestJS", short: "NestJS", category: "Back-End", icon: siNestjs },
+  { name: "Django", short: "Django", category: "Back-End", icon: siDjango },
+  { name: "FastAPI", short: "FastAPI", category: "Back-End", icon: siFastapi },
+  { name: "Flask", short: "Flask", category: "Back-End", icon: siFlask },
+  { name: "ASP.NET Core", short: "ASP.NET", category: "Back-End", icon: siDotnet },
   { name: "C#", short: "C#", category: "Back-End" },
-  { name: "GraphQL", short: "GraphQL", category: "Back-End" },
+  { name: "GraphQL", short: "GraphQL", category: "Back-End", icon: siGraphql },
   { name: "Microservices", short: "Micro", category: "Back-End" },
   // AI & Data
-  { name: "PyTorch", short: "PyTorch", category: "AI & Data" },
-  { name: "TensorFlow", short: "TF", category: "AI & Data" },
-  { name: "LangChain", short: "LangChain", category: "AI & Data" },
-  { name: "Hugging Face", short: "HF", category: "AI & Data" },
+  { name: "PyTorch", short: "PyTorch", category: "AI & Data", icon: siPytorch },
+  { name: "TensorFlow", short: "TF", category: "AI & Data", icon: siTensorflow },
+  { name: "LangChain", short: "LangChain", category: "AI & Data", icon: siLangchain },
+  { name: "Hugging Face", short: "HF", category: "AI & Data", icon: siHuggingface },
   { name: "Large Language Models", short: "LLMs", category: "AI & Data" },
   { name: "Retrieval Augmented Generation", short: "RAG", category: "AI & Data" },
   { name: "Natural Language Processing", short: "NLP", category: "AI & Data" },
   { name: "Model Fine-tuning", short: "Fine-tune", category: "AI & Data" },
-  { name: "Scikit-learn", short: "sklearn", category: "AI & Data" },
-  { name: "Pandas", short: "Pandas", category: "AI & Data" },
-  { name: "Scrapy", short: "Scrapy", category: "AI & Data" },
+  { name: "Scikit-learn", short: "sklearn", category: "AI & Data", icon: siScikitlearn },
+  { name: "Pandas", short: "Pandas", category: "AI & Data", icon: siPandas },
+  { name: "Scrapy", short: "Scrapy", category: "AI & Data", icon: siScrapy },
   { name: "Beautiful Soup", short: "Soup", category: "AI & Data" },
-  { name: "Selenium", short: "Selenium", category: "AI & Data" },
+  { name: "Selenium", short: "Selenium", category: "AI & Data", icon: siSelenium },
   { name: "Playwright", short: "Playwright", category: "AI & Data" },
   { name: "ETL Pipelines", short: "ETL", category: "AI & Data" },
   // Misc.
-  { name: "PostgreSQL", short: "Postgres", category: "Misc." },
-  { name: "MySQL", short: "MySQL", category: "Misc." },
-  { name: "MongoDB", short: "Mongo", category: "Misc." },
+  { name: "PostgreSQL", short: "Postgres", category: "Misc.", icon: siPostgresql },
+  { name: "MySQL", short: "MySQL", category: "Misc.", icon: siMysql },
+  { name: "MongoDB", short: "Mongo", category: "Misc.", icon: siMongodb },
   { name: "SQL Server", short: "SQL Server", category: "Misc." },
-  { name: "Redis", short: "Redis", category: "Misc." },
+  { name: "Redis", short: "Redis", category: "Misc.", icon: siRedis },
   { name: "Vector Databases", short: "Vectors", category: "Misc." },
-  { name: "Docker", short: "Docker", category: "Misc." },
-  { name: "Kubernetes", short: "K8s", category: "Misc." },
+  { name: "Docker", short: "Docker", category: "Misc.", icon: siDocker },
+  { name: "Kubernetes", short: "K8s", category: "Misc.", icon: siKubernetes },
   { name: "AWS", short: "AWS", category: "Misc." },
-  { name: "Google Cloud Platform", short: "GCP", category: "Misc." },
+  { name: "Google Cloud Platform", short: "GCP", category: "Misc.", icon: siGooglecloud },
   { name: "Microsoft Azure", short: "Azure", category: "Misc." },
   { name: "CI/CD", short: "CI/CD", category: "Misc." },
-  { name: "Linux", short: "Linux", category: "Misc." },
-  { name: "Solidity", short: "Solidity", category: "Misc." },
-  { name: "Web3.js", short: "Web3", category: "Misc." },
+  { name: "Linux", short: "Linux", category: "Misc.", icon: siLinux },
+  { name: "Solidity", short: "Solidity", category: "Misc.", icon: siSolidity },
+  { name: "Web3.js", short: "Web3", category: "Misc.", icon: siWeb3dotjs },
 ];
 
 export function SkillBoard() {
@@ -135,14 +185,27 @@ export function SkillBoard() {
       </p>
 
       {visible.length > 0 ? (
-        <ul className="mt-4 grid max-h-[520px] grid-cols-2 gap-4 overflow-y-auto pr-2 sm:grid-cols-4 lg:grid-cols-6">
+        <ul className="mt-4 grid max-h-[560px] grid-cols-2 gap-4 overflow-y-auto pr-2 sm:grid-cols-4 lg:grid-cols-6">
           {visible.map((skill) => (
             <li key={skill.name}>
-              <div className="flex aspect-square flex-col items-center justify-center gap-1 rounded-3xl bg-skill-tile px-2 text-center text-skill-tile-foreground shadow-[0_16px_26px_-16px_var(--skill-tile-shade)] transition-transform hover:-translate-y-1">
-                <span className="font-display text-lg leading-none">{skill.short}</span>
-                <span className="font-mono text-[10px] uppercase tracking-wider opacity-60">
-                  {skill.category}
-                </span>
+              <div className="flex aspect-square flex-col items-center justify-center gap-3 rounded-3xl bg-skill-tile px-3 text-center text-skill-tile-foreground shadow-[0_16px_26px_-16px_var(--skill-tile-shade)] transition-transform hover:-translate-y-1">
+                {skill.icon ? (
+                  <>
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="size-12 shrink-0"
+                      fill={`#${skill.icon.hex}`}
+                    >
+                      <path d={skill.icon.path} />
+                    </svg>
+                    <span className="font-mono text-[10px] uppercase tracking-wider opacity-70">
+                      {skill.name}
+                    </span>
+                  </>
+                ) : (
+                  <span className="font-display text-2xl leading-none">{skill.short}</span>
+                )}
               </div>
             </li>
           ))}

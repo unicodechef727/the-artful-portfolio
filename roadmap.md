@@ -24,3 +24,5 @@
 # Searchable skills board
 - [x] Add a searchable skills panel with category filters and white squircle tiles, keeping the Toolkit list.
 - [x] Verify filtering, search, empty state, and desktop/mobile layout in both themes.
+- [x] Show each skill tile with its official brand logo, falling back to text where no logo exists.
+- [x] Verify logos render, filters and search still work, and both themes look right.
