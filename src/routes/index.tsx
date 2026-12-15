@@ -4,6 +4,7 @@ import { ExperienceCarousel } from "@/components/experience-carousel";
 import { DevelopmentGallery } from "@/components/development-gallery";
 import { SkyClouds } from "@/components/sky-clouds";
 import { SkillBoard } from "@/components/skill-board";
+import { MeetingBooking } from "@/components/meeting-booking";
 
 const TITLE = "Ben Cheng — Senior AI & Full-Stack Software Engineer";
 const DESC =
@@ -89,6 +90,7 @@ function Index() {
           <div className="flex items-center gap-3 text-muted-foreground sm:gap-6">
             <a href="#work" className="hover:text-foreground">Work</a>
             <a href="#skills" className="hover:text-foreground">Skills</a>
+            <a href="#book" className="hidden hover:text-foreground sm:inline">Book</a>
             <a href="#contact" className="hover:text-foreground">Contact</a>
             <a href="/ben-cheng-resume.pdf" download="Ben-Cheng-Resume.pdf" className="hidden text-signal hover:underline sm:inline">Résumé ↓</a>
             <ThemeToggle />
@@ -112,6 +114,9 @@ function Index() {
           <div className="mt-10 flex flex-wrap gap-3">
             <a href={`mailto:${EMAIL}`} className="rounded-sm bg-primary px-6 py-3 font-medium text-primary-foreground transition hover:opacity-90">
               Get in touch
+            </a>
+            <a href="#book" className="rounded-sm border border-border px-6 py-3 font-medium hover:bg-secondary">
+              Book a meeting
             </a>
             <a href="#work" className="rounded-sm border border-border px-6 py-3 font-medium hover:bg-secondary">
               See experience
@@ -183,8 +188,16 @@ function Index() {
           </div>
         </section>
 
+        <section id="book" className="scroll-mt-24 border-t border-border py-24">
+          <SectionLabel n="05" title="Book a meeting" />
+          <h2 className="mt-8 max-w-3xl font-display text-4xl md:text-6xl">
+            Pick a time that suits you — <em className="text-signal">any day of the week.</em>
+          </h2>
+          <MeetingBooking />
+        </section>
+
         <section id="contact" className="border-t border-border py-32 text-center">
-          <SectionLabel n="05" title="Contact" center />
+          <SectionLabel n="06" title="Contact" center />
           <h2 className="mx-auto mt-8 max-w-4xl font-display text-5xl md:text-7xl">
             Have an AI or web product in mind? <em className="text-signal">Let's talk.</em>
           </h2>

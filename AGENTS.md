@@ -36,3 +36,4 @@ use the editor.
 - Keep the introductory photo slideshow in its own component with CDN asset pointers and the shared Embla carousel; this isolates media controls and avoids committing photo binaries.
 - Keep clouds shared across all themes in a lightweight CSS depth-layer component with palette-specific tokens, opposite drift directions, pause and reduced-motion support; this preserves readable content without a WebGL dependency.
 - Keep the searchable skills board in its own component driven by one skill list with category filters; this keeps filtering logic isolated from portfolio content.
+- Keep meeting booking rules (days, hours, slot length, notice) as pure functions in src/lib/booking.ts, with calendar calls in booking.server.ts behind server functions that re-check the slot before creating the event; the browser never sees calendar details or keys and cannot book an unoffered time.
