@@ -28,6 +28,6 @@
 - [x] Verify logos render, filters and search still work, and both themes look right.
 
 # Meeting scheduling
-- [ ] Connect the Google Calendar of mr.nezdal2@gmail.com (instead of the Outlook mailbox) for bookings.
-- [ ] Add a booking section: pick a day and time any day of the week, enter details, and create the meeting with a video link on the calendar.
-- [ ] Verify available times, a real booking, and desktop/phone layout in both themes.
+- [x] Connect the Google Calendar of mr.nezdal2@gmail.com (instead of the Outlook mailbox) for bookings.
+- [x] Add a booking section: pick a day and time any day of the week, enter details, and create the meeting with a video link on the calendar.
+- [x] Verify available times, a real booking, and desktop/phone layout in both themes.
