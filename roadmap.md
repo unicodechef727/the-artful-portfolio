@@ -26,3 +26,8 @@
 - [x] Verify filtering, search, empty state, and desktop/mobile layout in both themes.
 - [x] Show each skill tile with its official brand logo, falling back to text where no logo exists.
 - [x] Verify logos render, filters and search still work, and both themes look right.
+
+# Meeting scheduling
+- [ ] Connect the Google Calendar of mr.nezdal2@gmail.com (instead of the Outlook mailbox) for bookings.
+- [ ] Add a booking section: pick a day and time any day of the week, enter details, and create the meeting with a video link on the calendar.
+- [ ] Verify available times, a real booking, and desktop/phone layout in both themes.
