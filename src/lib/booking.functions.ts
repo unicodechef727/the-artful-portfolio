@@ -9,7 +9,7 @@ import {
   type AvailabilityResult,
   type BookingResult,
 } from "./booking";
-import { createMeeting, fetchBusy } from "./booking.server";
+import { createMeeting, fetchBusy, notifyOwnerOfBooking } from "./booking.server";
 
 const DAY = 24 * 60 * 60_000;
 
@@ -40,7 +40,8 @@ export const bookMeeting = createServerFn({ method: "POST" })
       if (busy.some((range) => range.start < end && range.end > data.start)) {
         return { ok: false, reason: "taken" };
       }
-      const { meetLink } = await createMeeting(data);
+      const { id, meetLink } = await createMeeting(data);
+      await notifyOwnerOfBooking({ ...data, id, meetLink });
       return { ok: true, start: data.start, meetLink };
     } catch {
       return { ok: false, reason: "unavailable" };

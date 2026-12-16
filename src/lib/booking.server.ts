@@ -50,7 +50,7 @@ export async function createMeeting(input: {
   name: string;
   email: string;
   topic: string;
-}): Promise<{ meetLink: string | null }> {
+}): Promise<{ id: string; meetLink: string | null }> {
   const end = input.start + BOOKING.slotMinutes * 60_000;
   const description = [
     `Booked through the portfolio site by ${input.name} (${input.email}).`,
@@ -76,7 +76,47 @@ export async function createMeeting(input: {
         { method: "popup", minutes: 10 },
       ],
     },
-  })) as { hangoutLink?: string };
+  })) as { id?: string; hangoutLink?: string };
 
-  return { meetLink: event.hangoutLink ?? null };
+  return { id: event.id ?? crypto.randomUUID(), meetLink: event.hangoutLink ?? null };
+}
+
+/** Emails the project's owner about a new booking; never throws, so a failed email keeps the booking. */
+export async function notifyOwnerOfBooking(input: {
+  id: string;
+  start: number;
+  name: string;
+  email: string;
+  topic: string;
+  meetLink: string | null;
+}): Promise<void> {
+  const when = new Intl.DateTimeFormat("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: BOOKING.timeZone,
+  }).format(input.start);
+  const text = [
+    `When: ${when} (Hong Kong time), ${BOOKING.slotMinutes} minutes`,
+    `Client: ${input.name}`,
+    `Client email: ${input.email}`,
+    `Meeting link: ${input.meetLink ?? "not available - open the event in your calendar"}`,
+    input.topic ? `\nWhat they would like to discuss:\n${input.topic}` : "",
+    "\nThe meeting is already on your Google Calendar.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  try {
+    const { notifyOwner } = await import("@lovable.dev/email-js");
+    const result = await notifyOwner(
+      { subject: "New meeting booked on your portfolio", text, replyTo: input.email },
+      { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `booking-${input.id}` },
+    );
+    console.log("owner notification", JSON.stringify(result));
+  } catch (error) {
+    console.error("owner notification failed", error);
+  }
 }
