@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ExperienceCarousel } from "@/components/experience-carousel";
 import { DevelopmentGallery } from "@/components/development-gallery";
@@ -82,6 +83,20 @@ const stats = [
 ];
 
 function Index() {
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const [titlePlaying, setTitlePlaying] = useState(false);
+  const [titleReplay, setTitleReplay] = useState(0);
+
+  useEffect(() => {
+    const title = titleRef.current;
+    if (!title) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setTitlePlaying(Boolean(entry?.isIntersecting));
+    }, { threshold: 0.2 });
+    observer.observe(title);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SkyClouds />
@@ -105,9 +120,9 @@ function Index() {
             <span className="mr-2 inline-block size-2 rounded-full bg-signal align-middle" />
             Hong Kong · Available for projects
           </p>
-          <h1 className="mt-8 font-display text-6xl leading-[0.95] md:text-8xl lg:text-9xl">
+          <h1 ref={titleRef} data-playing={titlePlaying} className="intro-title mt-8 font-display text-6xl leading-[0.95] md:text-8xl lg:text-9xl">
             <span className="sr-only">{INTRO_TITLE}</span>
-            <span aria-hidden="true">
+            <span key={titleReplay} aria-hidden="true">
               {Array.from(INTRO_TITLE.matchAll(/\S+/g), (match) => {
                 const word = match[0];
                 const letters = Array.from(word, (letter, index) => (
@@ -115,7 +130,7 @@ function Index() {
                     key={index}
                     className="intro-title-letter"
                     data-testid={`intro-letter-${match.index + index}`}
-                    style={{ animationDelay: `${150 + (match.index + index) * 45}ms` }}
+                    style={{ animationDelay: `${300 + (match.index + index) * 65}ms` }}
                   >
                     {letter}
                   </span>
@@ -133,6 +148,13 @@ function Index() {
               })}
             </span>
           </h1>
+          <button
+            type="button"
+            onClick={() => setTitleReplay((value) => value + 1)}
+            className="intro-title-replay mt-4 min-h-11 font-mono text-xs text-muted-foreground underline underline-offset-4 hover:text-signal"
+          >
+            Replay title animation ↻
+          </button>
           <p className="mt-10 max-w-2xl text-lg text-muted-foreground">
             Senior AI & full-stack engineer working across language models, machine learning, data
             pipelines and production web apps — from architecture to deployment.

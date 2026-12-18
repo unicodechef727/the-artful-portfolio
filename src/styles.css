@@ -275,6 +275,10 @@
 .intro-title-word { white-space: nowrap; }
 
 .intro-title-letter {
+  opacity: 1;
+}
+
+.intro-title[data-playing="true"] .intro-title-letter {
   opacity: 0;
   animation: intro-letter-reveal 20ms linear forwards;
 }
@@ -284,7 +288,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-title-letter { animation: none; opacity: 1; }
+  .intro-title[data-playing="true"] .intro-title-letter { animation: none; opacity: 1; }
+  .intro-title-replay { display: none; }
   .sky-cloud-track { animation: none; will-change: auto; }
   .sky-cloud-control { display: none; }
 }
