@@ -289,7 +289,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .intro-title[data-playing="true"] .intro-title-letter { animation: none; opacity: 1; }
-  .intro-title-replay { display: none; }
+  .intro-title-motion-control { display: none; }
   .sky-cloud-track { animation: none; will-change: auto; }
   .sky-cloud-control { display: none; }
 }

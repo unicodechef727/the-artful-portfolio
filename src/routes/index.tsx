@@ -86,6 +86,23 @@ function Index() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [titlePlaying, setTitlePlaying] = useState(false);
   const [titleReplay, setTitleReplay] = useState(0);
+  const [titlePaused, setTitlePaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
+
+  const animateTitle = titlePlaying && !titlePaused && !reducedMotion;
+  useEffect(() => {
+    if (!animateTitle) return;
+    const timer = window.setInterval(() => setTitleReplay((value) => value + 1), 6500);
+    return () => window.clearInterval(timer);
+  }, [animateTitle]);
 
   useEffect(() => {
     const title = titleRef.current;
@@ -120,7 +137,7 @@ function Index() {
             <span className="mr-2 inline-block size-2 rounded-full bg-signal align-middle" />
             Hong Kong · Available for projects
           </p>
-          <h1 ref={titleRef} data-playing={titlePlaying} className="intro-title mt-8 font-display text-6xl leading-[0.95] md:text-8xl lg:text-9xl">
+          <h1 ref={titleRef} data-playing={animateTitle} className="intro-title mt-8 font-display text-6xl leading-[0.95] md:text-8xl lg:text-9xl">
             <span className="sr-only">{INTRO_TITLE}</span>
             <span key={titleReplay} aria-hidden="true">
               {Array.from(INTRO_TITLE.matchAll(/\S+/g), (match) => {
@@ -150,10 +167,10 @@ function Index() {
           </h1>
           <button
             type="button"
-            onClick={() => setTitleReplay((value) => value + 1)}
-            className="intro-title-replay mt-4 min-h-11 font-mono text-xs text-muted-foreground underline underline-offset-4 hover:text-signal"
+            onClick={() => setTitlePaused((value) => !value)}
+            className="intro-title-motion-control mt-4 min-h-11 font-mono text-xs text-muted-foreground underline underline-offset-4 hover:text-signal"
           >
-            Replay title animation ↻
+            {titlePaused ? "Resume title animation" : "Pause title animation"}
           </button>
           <p className="mt-10 max-w-2xl text-lg text-muted-foreground">
             Senior AI & full-stack engineer working across language models, machine learning, data
