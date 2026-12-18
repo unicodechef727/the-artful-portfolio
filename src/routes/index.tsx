@@ -25,6 +25,7 @@ export const Route = createFileRoute("/")({
 });
 
 const EMAIL = "ben@codit-ai.com";
+const INTRO_TITLE = "Ben Cheng builds intelligent software, end to end.";
 
 const experience = [
   {
@@ -105,7 +106,32 @@ function Index() {
             Hong Kong · Available for projects
           </p>
           <h1 className="mt-8 font-display text-6xl leading-[0.95] md:text-8xl lg:text-9xl">
-            Ben Cheng builds <em className="text-signal">intelligent</em> software, end to end.
+            <span className="sr-only">{INTRO_TITLE}</span>
+            <span aria-hidden="true">
+              {Array.from(INTRO_TITLE.matchAll(/\S+/g), (match) => {
+                const word = match[0];
+                const letters = Array.from(word, (letter, index) => (
+                  <span
+                    key={index}
+                    className="intro-title-letter"
+                    data-testid={`intro-letter-${match.index + index}`}
+                    style={{ animationDelay: `${150 + (match.index + index) * 45}ms` }}
+                  >
+                    {letter}
+                  </span>
+                ));
+                return (
+                  <span key={match.index}>
+                    {word === "intelligent" ? (
+                      <em className="intro-title-word text-signal">{letters}</em>
+                    ) : (
+                      <span className="intro-title-word">{letters}</span>
+                    )}
+                    {" "}
+                  </span>
+                );
+              })}
+            </span>
           </h1>
           <p className="mt-10 max-w-2xl text-lg text-muted-foreground">
             Senior AI & full-stack engineer working across language models, machine learning, data

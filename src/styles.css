@@ -272,7 +272,19 @@
   to { transform: translateX(-50%); }
 }
 
+.intro-title-word { white-space: nowrap; }
+
+.intro-title-letter {
+  opacity: 0;
+  animation: intro-letter-reveal 20ms linear forwards;
+}
+
+@keyframes intro-letter-reveal {
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .intro-title-letter { animation: none; opacity: 1; }
   .sky-cloud-track { animation: none; will-change: auto; }
   .sky-cloud-control { display: none; }
 }
