@@ -86,7 +86,6 @@ function Index() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [titlePlaying, setTitlePlaying] = useState(false);
   const [titleReplay, setTitleReplay] = useState(0);
-  const [titlePaused, setTitlePaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
@@ -97,7 +96,7 @@ function Index() {
     return () => preference.removeEventListener("change", update);
   }, []);
 
-  const animateTitle = titlePlaying && !titlePaused && !reducedMotion;
+  const animateTitle = titlePlaying && !reducedMotion;
   useEffect(() => {
     if (!animateTitle) return;
     const timer = window.setInterval(() => setTitleReplay((value) => value + 1), 6500);
@@ -165,13 +164,6 @@ function Index() {
               })}
             </span>
           </h1>
-          <button
-            type="button"
-            onClick={() => setTitlePaused((value) => !value)}
-            className="intro-title-motion-control mt-4 min-h-11 font-mono text-xs text-muted-foreground underline underline-offset-4 hover:text-signal"
-          >
-            {titlePaused ? "Resume title animation" : "Pause title animation"}
-          </button>
           <p className="mt-10 max-w-2xl text-lg text-muted-foreground">
             Senior AI & full-stack engineer working across language models, machine learning, data
             pipelines and production web apps — from architecture to deployment.
