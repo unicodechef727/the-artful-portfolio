@@ -82,6 +82,10 @@
   color-scheme: dark;
   --sky-cloud: oklch(0.5 0.025 250);
   --sky-cloud-shade: oklch(0.28 0.025 250);
+  --space-base: oklch(0.12 0.025 260);
+  --space-star: oklch(0.96 0.025 95);
+  --space-glow: oklch(0.8 0.09 220 / 70%);
+  --space-veil: oklch(0.1 0.015 260 / 24%);
   --skill-tile: oklch(0.98 0.005 250);
   --skill-tile-foreground: oklch(0.22 0.02 260);
   --skill-tile-shade: oklch(0 0 0 / 45%);
@@ -168,6 +172,53 @@
 .sky .min-h-screen.bg-background {
   background: transparent;
 }
+
+:root:not(.sky) .min-h-screen.bg-background { background: transparent; }
+:root:not(.sky) body { background: var(--space-base); }
+:root:not(.sky) .sky-cloud-scene { display: none; }
+.sky .space-background { display: none; }
+
+.space-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--space-base);
+}
+
+.space-nebula-drift { position: absolute; inset: -5%; animation: space-breathe 48s ease-in-out infinite alternate; }
+.space-nebula { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0.85; }
+.space-veil { position: absolute; inset: 0; background: var(--space-veil); }
+.space-stars { position: absolute; inset: -4%; animation: space-float 55s ease-in-out infinite alternate; }
+.space-stars-near { animation-duration: 34s; animation-direction: alternate-reverse; }
+.space-star {
+  position: absolute;
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 50%;
+  background: var(--space-star);
+  opacity: 0.5;
+  animation: space-twinkle var(--star-duration) ease-in-out var(--star-delay) infinite alternate;
+}
+.space-stars-near .space-star { box-shadow: 0 0 9px 2px var(--space-glow); }
+.space-stars-near .space-star:nth-child(4n)::after {
+  content: "";
+  position: absolute;
+  inset: -4px 1px;
+  background: var(--space-star);
+  opacity: 0.4;
+}
+.space-background[data-playing="false"] :is(.space-nebula-drift, .space-stars, .space-star) { animation-play-state: paused; }
+@keyframes space-breathe {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.05) translate(1%, -1%); }
+}
+@keyframes space-float {
+  from { transform: translate(var(--space-x, 0px), var(--space-y, 0px)); }
+  to { transform: translate(calc(var(--space-x, 0px) + 14px), calc(var(--space-y, 0px) - 20px)); }
+}
+@keyframes space-twinkle { from { opacity: 0.25; } to { opacity: 0.9; } }
 
 .sky-cloud-scene {
   display: block;
@@ -288,6 +339,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .space-background :is(.space-nebula-drift, .space-stars, .space-star) { animation: none; }
   .intro-title[data-playing="true"] .intro-title-letter { animation: none; opacity: 1; }
   .sky-cloud-track { animation: none; will-change: auto; }
   .sky-cloud-control { display: none; }

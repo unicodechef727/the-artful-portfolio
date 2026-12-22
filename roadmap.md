@@ -1,3 +1,7 @@
+# Space background
+- [x] Add an original nebula with layered drifting, twinkling stars in Dark; preserve Sky’s clouds.
+- [x] Verify movement, pause, reduced motion, theme switching and phone layout.
+
 # Theme switching
 - [x] Remove the white theme so the button cycles only between Dark and Sky.
 - [x] Extend moving depth-layer clouds to light and dark modes with matching cloud palettes.

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SpaceBackground } from "@/components/space-background";
 
 /** Lightweight layered clouds: no canvas or pointer interception over the portfolio. */
 export function SkyClouds() {
@@ -16,6 +17,7 @@ export function SkyClouds() {
 
   return (
     <>
+      <SpaceBackground playing={playing} />
       <div className="sky-cloud-scene" data-testid="sky-clouds" data-playing={playing} aria-hidden="true">
         {["far", "middle", "near"].map((depth) => (
           <div key={depth} className={`sky-cloud-layer sky-cloud-${depth}`}>
@@ -33,7 +35,7 @@ export function SkyClouds() {
       </div>
       <Button variant="outline" size="sm" className="sky-cloud-control" onClick={() => setPlaying((value) => !value)}>
         {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-        {playing ? "Pause clouds" : "Play clouds"}
+        {playing ? "Pause background" : "Play background"}
       </Button>
     </>
   );
